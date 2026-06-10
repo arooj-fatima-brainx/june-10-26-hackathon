@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Focus Mode</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h2 id="status-text">Focus Mode: OFF</h2>
+    
+    <!-- View A: Focus Mode ON -->
+    <div id="view-on" style="display: none;">
+      <p class="live-counter"><span id="blocked-count-live">0</span> notifications blocked this session</p>
+      <p class="session-info">Session started: <span id="session-start-time"></span></p>
+      <button id="toggle-button-on">Turn OFF Focus Mode</button>
+    </div>
+
+    <!-- View B/C: Focus Mode OFF -->
+    <div id="view-off" style="display: none;">
+      <button id="toggle-button-off">Turn ON Focus Mode</button>
+      <div id="last-session-summary" style="display: none;">
+        <h3>Last session summary</h3>
+        <p>Total blocked: <span id="last-blocked-total">0</span></p>
+        <ul id="last-blocked-sites-list">
+          <!-- Last session's blocked sites will be inserted here -->
+        </ul>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Whitelist Section -->
+    <section class="whitelist-section">
+      <h3>Whitelist</h3>
+      <p>Notifications from these domains will never be blocked.</p>
+      <div class="input-group">
+        <input type="text" id="new-whitelist-domain" placeholder="example.com">
+        <button id="add-whitelist-domain">Add</button>
+      </div>
+      <ul id="whitelisted-domains-list">
+        <!-- Whitelisted domains will be inserted here -->
+      </ul>
+    </section>
+
+    <hr>
+    <button id="options-button">Options</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
